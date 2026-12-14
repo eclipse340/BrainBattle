@@ -145,6 +145,9 @@ body p{
     .hero-section h1{
         font-size:30px;
     }
+    .arena-grid{
+        grid-template-columns:1fr;
+    }
 }
 /*LEADERBOARD SECTION*/
 #leaderboard{
@@ -257,4 +260,51 @@ body p{
     color:white;
     font-size:15px;
     line-height:1.6;
+}
+/*ARENA BUTTONS*/
+.arena-card button{
+    background-color:#8B5CF6;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.3s;
+}
+.arena-card button:hover{
+    background-color:#6D3FD1;
+    transform:scale(1.05);
+}
+/*QUIZ AREA*/
+#quiz-area{
+    margin-top:80px;
+    padding:30px;
+}
+#quiz-area h2{
+    color:#A78BFA;
+    font-size:32px;
+}
+.quiz-card{
+    background-color:#22243A;
+    max-width:650px;
+    margin:30px auto;
+    padding:30px;
+    border-radius:18px;
+    border:1px solid #514477;
+}
+.quiz-card h3{
+    color:#A78BFA;
+    font-size:24px;
+}
+.quiz-card p{
+    color:white;
+    font-size:16px;
+    line-height:1.6;
+}
+#quiz-feedback{
+    color:#A78BFA;
+    font-weight:bold;
+    margin-top:20px;
 }

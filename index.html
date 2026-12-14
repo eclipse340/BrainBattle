@@ -13,6 +13,7 @@
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#challenge-types">Challenges</a></li>
+                <li><a href="#arenas">Arenas</a></li>
                 <li><a href="#leaderboard">Leaderboard</a></li>
                 <li><a href="#profile">My Profile</a></li>
             </ul>
@@ -59,25 +60,44 @@
                 <div class="arena-card">
                     <h3>&#128218;Class 10</h3>
                     <p>Challenge yourself with Class 10 topics.</p>
+                    <button onclick="selectArena('Class 10')">Enter Arena</button>
                 </div>
                 <div class="arena-card">
                     <h3>&#128221;Plus One</h3>
                     <p>Test your Plus One knowledge</p>
+                    <button onclick="selectArena('Plus One')">Enter Arena</button>
                 </div>
                 <div class="arena-card">
                     <h3>&#128214;Plus Two</h3>
                     <p>Prepare and compete with Plus Two challenges.</p>
+                    <button onclick="selectArena('Plus Two')">Enter Arena</button>
                 </div>
                 <div class="arena-card">
                     <h3>&#127891;College Arena</h3>
                     <p>Explore advanced knowledge and skills.</p>
+                    <button onclick="selectArena('College Arena')">Enter Arena</button>
                 </div>
                 <div class="arena-card">
                     <h3>&#127760;Open Arena</h3>
                     <p>Challenge yourself with mixed topics.</p>
+                    <button onclick="selectArena('Open Arena')">Enter Arena</button>
                 </div>
             </div>
         </secion>
+        <!--QUIZ AREA-->
+        <section id="quiz-area">
+            <h2>&#129504:BrainBattle Quiz Arena</h2>
+            <p>Get ready to test your knowledge</p>
+            <div class="quiz-card">
+                <h3 id="quiz-title">Welcome to Quiz!</h3>
+                <p id="question-text">
+                    Select an arena to begin your challenge.
+                </p>
+                <div id="answer-options">
+                </div>
+                <p id="quiz-feedback"></p>
+            </div>
+        </section>
         <!--LEADERBOARD SECTION-->
         <section id="leaderboard">
             <h2>&#127942:Top Champions</h2>
@@ -111,6 +131,7 @@
                 <h3>Student Name</h3>
             </div>
         </section>
+        <script src="script.js"></script>
 
     </body>
 </html>
