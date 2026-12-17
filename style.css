@@ -308,3 +308,128 @@ body p{
     font-weight:bold;
     margin-top:20px;
 }
+
+/* CURIOX - BrainBattle Theme */
+:root{
+    --midnight:#080510;
+    --deep-purple:#130B25;
+    --royal-purple:#9B4DFF;
+    --violet-glow:#C084FC;
+    --champagne-gold:#F5C875;
+    --soft-white:#F8F4FF;
+}
+body{
+    background:var(--midnight);
+    color:var(--soft-white);
+    font-family:'Inter',Arial,sans-serif;
+}
+h1,h2,h3{
+    color:var(--soft-white);
+}
+button{
+    background:linrar-gradient(
+        135deg,
+        var(--royal-purple),
+        var(--violet-glow)
+    );
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:12px 20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    box-shadow:0 0 18px var(--royal-purple);
+    transform:translateY(-2px);
+}
+/* CURIOX Navigation*/
+.navbar{
+    background:rgba(19,11,37,0.95);
+    border:1px solid rgba(192,132,252,0.2);
+    border-radius:15px;
+    padding:18px 25px;
+    backdrop-filter:blur(12px);
+}
+.logo{
+    color:var(--champagne-gold);
+    text-shadow:0 0 12px rgba(245,200,117,0.3);
+}
+.navbar a{
+    color:var(--soft-white);
+    text-decoration:none;
+    transition:0.3s;
+}
+.navbar a:hover{
+    color:var(--violet-glow);
+}
+/* Hero Section*/
+.hero-section{
+    background:linear-gradient(
+        135deg,
+        var(--deep-purple),
+        #24103D
+    );
+    border:1px solid rgba(192,132,252,0.25);
+    border-radius:20px;
+    padding:45px 25px;
+    box-shadow:0 0 25px rgba(155,77,255,0.12);
+}
+/* Challenge and Arena Cards */
+.challenge-card,
+.arena-card,
+.quiz-card{
+    background:linear-gradient(
+        145deg,
+        #130B25,
+        #201333
+    );
+    border:1px solid rgba(192,132,252,0.25);
+    border-radius:16px;
+    padding:22px;
+    transition:0.3s;
+}
+.challenge-card:hover,
+.arena-card:hover{
+    border-color:var(--violet-glow);
+    box-shadow:0 0 20px rgba(155,77,255,0.2);
+    transform:translateY(-5px);
+}
+/* Navigation Layout Fix*/
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.navbar ul{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+.navbar a{
+    font-size:15px;
+    font-weight:500;
+}
+/* CURIOX Arena Buttons */
+.arena-card button,
+.challenge-card button{
+    background:linear-gradient(
+        135deg,
+        #9B4DFF,
+        #C084FC
+    );
+    color:#F8F4FF;
+    border:1px solid #C084FC;
+    border-radius:10px;
+    font-weight:bold;
+    padding:12px 22px;
+}
+.arena-card buton:hover,
+.challenge-card button:hover{
+    background:#F5C875;
+    color:#080510;
+    box-shadow:0 0 15px rgba(245,200,117,0.4);
+}

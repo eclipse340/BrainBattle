@@ -1,4 +1,5 @@
 console.log("BrainBattle JavaScript is working!");
+let score = 0;
 function selectArena(arenaName){
     document.querySelector("#quiz-title").textContent
     =
