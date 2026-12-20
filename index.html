@@ -17,6 +17,9 @@
                 <li><a href="#leaderboard">Leaderboard</a></li>
                 <li><a href="#profile">My Profile</a></li>
             </ul>
+            <div class="nav-score">
+                &#127942;<span id="nav-score">0</span>XP         
+              </div>
         </nav>
         <div class="hero-section"id="home"></div>
             <h1>Welcome to BrainBattle!</h1>
@@ -30,27 +33,47 @@
 
             <p>Test your knowledge and improve your skills!</p>
             <div class="challenge-grid">
-            <div class="challenge-card">
+            <div class="challenge-card"
+            onclick="selectArena('Subject Challenge')">
                 <h3>&#128218:Subject Challenge</h3>
                 <p>Test what you have learned.</p>
             </div>
-            <div class="challenge-card">
+            <div class="challenge-card"
+            onclick="selectArena('Mystery Puzzles')">
               <h3>&#129513:Mystery Puzzles</h3>
               <p>Solve puzzles and discover clues.</p>
             </div>
-            <div class="challenge-card">
+            <div class="challenge-card"
+            onclick="selectArena('Coding Challenge')">
                 <h3>&#128187:Coding Challenge</h3>
                 <p>Improve your programming skills.</p>
             </div>
-            <div class="challenge-card">
+            <div class="challenge-card"
+            onclick="selectArena('Real-Life Problem Solving')">
                 <h3>&#127760:Real-Life Problem Solving</h3>
                 <p>Find solutions to real-world problems.</p>
             </div>
-            <div class="challenge-card">
+            <div class="challenge-card"
+            onclick="selectArena('Team Competitions')">
                 <h3>&#128101:Team Competitions</h3>
                 <p>Work together and compete as a team.</p>
             </div>
-            </div>
+           <div class="challenge-card"
+            onclick="selectArena('Boss Battle')">
+            <h3>&#9876:Boss Battle</h3>
+            <p>Face difficult questions and defeat the final challenge!</p>
+           </div> 
+        <div class="challenge-card"
+        onclick="selectArena('Brain Power-Ups')">
+    <h3>&#9889:Brain Power-Ups</h3>
+<p>Unlock hints, extra time and special advantages</p>
+</div>
+        <div class="challenge-card"
+        onclick="selectArena('Adaptive Challenge')">
+            <h3>&#127795:Adaptive Challenge</h3>
+            <p>Experience challenge that adjust to your performace.</p>
+        </div>
+        </div>
         </section>
         <!--CHOOSE YOUR ARENA-->
         <secion id="arenas">
@@ -86,6 +109,13 @@
         </secion>
         <!--QUIZ AREA-->
         <section id="quiz-area">
+            <div class="score-card">
+                <div class="score-icon">&#127942;</div>
+                <div class="score-info">
+                    <p>TOTAL POINTS</p>
+                    <h2><span id="score">0</span>XP</h2>
+                </div>
+            </div>
             <h2>&#129504:BrainBattle Quiz Arena</h2>
             <p>Get ready to test your knowledge</p>
             <div class="quiz-card">
@@ -100,13 +130,15 @@
         </section>
         <!--LEADERBOARD SECTION-->
         <section id="leaderboard">
+            <h2>&#127942;BrainBattle Leaderboard</h2>
+            <p>See who's leading the competition!</p>
             <h2>&#127942:Top Champions</h2>
             <p>See who's leading the BrainBattle arena!</p>
             <div class="leaderboard-card">
                 <div class="leader">
                     <span>&#129351;</span>
-                    <h3>Alex</h3>
-                    <p>1200 Points</p>
+                    <h3 id="leaderboard-name">Player</h3>
+                    <p><span id="leaderboard-points">0</span>Points</p>
                 </div>
                 <div class="leader">
                     <span>&#129352;</span>
@@ -116,7 +148,7 @@
                 <div class="leader">
                     <span>&#129353;</span>
                     <h3>Riya</h3>
-                    <p>900 Pointa</p>
+                    <p>900 Points</p>
                 </div>
             </div>
         </section>
@@ -128,7 +160,16 @@
                 <div class="profile-icon">
                     &#127891;
                 </div>
-                <h3>Student Name</h3>
+                <h3 id="profile-name">Choose your nickname</h3>
+                <input
+                type="text"
+                id="nickname-input"
+                placeholder="Enter your nickname"
+                >
+                <button id="save-nickname-button"
+                onclick="saveNickname()">
+            Save Nickname
+        </button>
             </div>
         </section>
         <script src="script.js"></script>

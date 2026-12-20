@@ -433,3 +433,82 @@ button:hover{
     color:#080510;
     box-shadow:0 0 15px rgba(245,200,117,0.4);
 }
+/*CURIOX Score Card*/
+.score-card{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    width:fit-content;
+    padding:18px 28px;
+    margin:25px auto;
+    background:linear-gradient(135deg,#24103D,#130B25);
+    border:1px solid#F5C875;
+    border-radius:16px;
+    box-shadow:0 0 20px rgba(155,77,255,0.3);
+    transition:0.3s;
+}
+.score-card:hover{
+    box-shadow:0 0 25px rgba(245,200,117,0.35);
+    transform:translateY(-3px);
+}
+.score-icon{
+    font-size:38px;
+    color:#F5C875;
+}
+.score-info p{
+    color:#C084FC;
+    font-size:12px;
+    letter-spacing:2px;
+    margin:0;
+    font-weight:bold;
+}
+.score-info h2{
+    color:#F5C875;
+    font-size:28px;
+    margin:5px 0 0;
+}
+.nav-score{
+    background:linear-gradient(135deg,#24103D,#130B25);
+    color:#F5C875;
+    border:1px solid#F5C875;
+    padding:10px 16px;
+    border-radius:12px;
+    font-weight:bold;
+    font-size:14px;
+    box-shadow:0 0 12px rgba(245,200,117,0.2);
+}
+.leaderbard-card{
+    background:linear-gradient(145deg,#130B25,#24103D);
+    border:1px solid rgba(192,132,252,0.3);
+border-radius:16px;
+padding:25px;
+margin:20px 0;
+box-shadow:0 0 18px rgba(155,77,255,0.15);
+}
+.leaderboard-card h3{
+    color:#F5C875;
+    margin-bottom:15px;
+}
+.leaderboard-card p{
+    color:#F8F4FF;
+    padding:8px 0;
+}
+/* Nickname Input Styling */
+#nickname-input {
+    background:#130B25;
+    color:#F8F4FF;
+    border:1px solid#C084FC;
+    border-radius:10px;
+    padding:14px 18px;
+    font-size:16px;
+    outline:none;
+    width:250px;
+    transition:0.3s;
+}
+#nickname-input:focus{
+    border-color:#F5C875;
+    box-shadow:0 0 15px rgba(155,77,255,0.4);
+}
+#nickname-input::placeholder{
+    color:#C084FC;
+}
