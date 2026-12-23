@@ -512,3 +512,94 @@ box-shadow:0 0 18px rgba(155,77,255,0.15);
 #nickname-input::placeholder{
     color:#C084FC;
 }
+/* Achievement Badge */
+#achievement{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 20px;
+    background:linear-gradient(135deg,#24103D,#130B25);
+    color:#F5C875;
+    border:1px solid#F5C875;
+    border-radius:12px;
+    font-size:15px;
+    box-shadow:0 0 15px rgba(155,77,255,0.3);
+    transition:0.3s;
+}
+#achievement:hover{
+    box-shadow:0 0 20px rgba(245,200,117,0.4);
+    transform:translateY(-3px);
+}
+/* Challenge Streak Statistics */
+.streak-container{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin:25px auto;
+}
+.streak-card{
+    background:linear-gradient(145deg,#24103D,#130B25);
+    border:1px solid rgba(192,132,252,0.4);
+    border-radius:16px;
+    padding:22px;
+    width:180px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(155,77,255,0.15);
+    transition:0.3s;
+}
+.streak-card:hover{
+    border-color:#F5C875;
+    box-shadow:0 0 20px rgba(245,200,117,0.3);
+    transform:translateY(-4px);
+}
+.streak-icon{
+    font-size:30px;
+    margin-bottom:10px;
+}
+.streak-card p{
+    color:#C084FC;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+.streak-card h2{
+    color:#F5C875;
+    font-size:28px;
+    margin-top:10px;
+}
+#answer-options button {
+    background: linear-gradient(135deg, #24103D, #130B25);
+    color: #F8F4FF;
+    border: 1px solid #C084FC;
+    border-radius: 12px;
+    padding: 12px 22px;
+    margin: 8px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+#answer-options button:hover {
+    background: #F5C875;
+    color: #080510;
+    box-shadow: 0 0 15px rgba(245, 200, 117, 0.4);
+    transform: translateY(-3px);
+}
+#answer-options button:active {
+    background: #F5C875;
+    color: #080510;
+    border-color: #F5C875;
+    transform: scale(0.97);
+}
+#answer-options button.correct-answer {
+    background: #22C55E;
+    color: #080510;
+    border-color: #22C55E;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+}
+
+#answer-options button.wrong-answer {
+    background: #EF4444;
+    color: white;
+    border-color: #EF4444;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
