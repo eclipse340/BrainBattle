@@ -120,11 +120,27 @@
                         <div class="streak-icon">&#128293;</div>
                         <p>CURRENT STREAK</p>
                         <h2 id="current-streak">0</h2>
+                        <p id="combo-streak-message">Keep going!</p>
                        </div>
                      <div class="streak-card">
                         <div class="streak-icon">&#127942;</div>
                         <p>BEST STREAK</p>
                         <h2 id="best-streak">0</h2>
+                        <div id="combo-badge" style="display:none;">
+    &#127942; 10x Combo Champion
+</div>
+<div id="combo-badge-25" style="display:none;">
+    &#127942; 25x Combo Champion
+</div>
+<div id="combo-badge-50" style="display:none;">
+    &#127942; 50x Combo Champion
+</div>
+<div id="combo-badge-100" style="display:none;">
+    &#127942; 100x Combo Champion
+</div>
+<div id="combo-badge-200" style="display:none;">
+    &#128142; 200x Legendary Combo Champion
+</div>
                      </div>               
                      </div>
                      </div>
@@ -138,7 +154,22 @@
             <p>Get ready to test your knowledge</p>
             <div class="quiz-card">
                 <h3 id="quiz-title">Welcome to Quiz!</h3>
-                <p id="question-text">
+                <div id="boss-health-container" style="display:none;">
+    <p>Boss Health: <span id="boss-health">100</span>%</p>
+    <div class="boss-health-track">
+        <div id="boss-health-fill"></div>
+    </div>
+</div>
+         <div id="speed-bonus-indicator">
+    &#9889; Speed Bonus: Up to +20 XP
+</div>
+            <div id="timer-container" style="display:none;">
+    <p>Time Left: <span id="timer">30</span>s</p>
+    <div class="timer-track">
+        <div id="timer-fill"></div>
+    </div>
+</div>    
+              <p id="question-text">
                     Select an arena to begin your challenge.
                 </p>
                 <div id="answer-options">
@@ -147,6 +178,38 @@
             </div>
         </section>
         <!--LEADERBOARD SECTION-->
+        <section id="achievements">
+    <h2>&#127942; My Achievements</h2>
+    <p>Complete challenges and unlock special rewards!</p>
+
+    <div class="achievements-grid">
+
+        <div class="achievement-card" id="achievement-5">
+            <h3>&#127919; Rising Star</h3>
+            <p>Complete 5 challenges</p>
+            <span>Locked</span>
+        </div>
+
+        <div class="achievement-card" id="achievement-10">
+            <h3>&#11088; Challenge Expert</h3>
+            <p>Complete 10 challenges</p>
+            <span>Locked</span>
+        </div>
+
+        <div class="achievement-card" id="achievement-25">
+            <h3>&#128142; Challenge Master</h3>
+            <p>Complete 25 challenges</p>
+            <span>Locked</span>
+        </div>
+
+        <div class="achievement-card" id="achievement-all">
+            <h3>&#128081; Ultimate Champion</h3>
+            <p>Complete all challenge types</p>
+            <span>Locked</span>
+        </div>
+
+    </div>
+</section>
         <section id="leaderboard">
             <h2>&#127942;BrainBattle Leaderboard</h2>
             <p>See who's leading the competition!</p>

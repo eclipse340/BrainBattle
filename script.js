@@ -7,6 +7,9 @@ let currentStreak=
 Number(localStorage.getItem("brainbattleStreak"))||0;
 let bestStreak=
 Number(localStorage.getItem("bestStreak"))||0;
+let completedChallenges = Number(
+    localStorage.getItem("completedChallenges")
+) || 0;
 console.log("BrainBattle JavaScript is working!");
 document.querySelector("#score").textContent =
 score;
@@ -20,8 +23,53 @@ document.querySelector("#current-streak").textContent=
 currentStreak;
 document.querySelector("#best-streak").textContent=
 bestStreak;
-let correctAnswer="HTML"
+let correctAnswer="HTML";
+let currentArena="";
+let mysteryMissionLevel=0;
+let mysteryMissionCompleted=false;
+let bossBattleLevel = 0;
+let bossBattleCompleted=false;
+let timerInterval = null;
+let timeLeft = 30;
+let totalTime = 30;
+const mysteryMissionQuestions = [
+    {
+        question: "What has keys but cannot open locks?",
+        options: ["Door", "Piano", "Box", "Map"],
+        answer: "Piano"
+    },
+    {
+        question: "What has a face and two hands but no arms or legs?",
+        options: ["Clock", "Robot", "Doll", "Statue"],
+        answer: "Clock"
+    },
+    {
+        question: "What gets wetter the more it dries?",
+        options: ["Soap", "Towel", "Sponge", "Rain"],
+        answer: "Towel"
+    }
+];
+
+const bossBattleQuestions = [
+    {
+        question: "What is 17 * 18?",
+        options: ["296", "306", "316", "286"],
+        answer: "306"
+    },
+    {
+        question: "Find the next number: 2, 6, 12, 20, 30, ?",
+        options: ["36", "40", "42", "44"],
+        answer: "42"
+    },
+    {
+        question: "What is the decimal value of binary 101101?",
+        options: ["43", "44", "45", "46"],
+        answer: "45"
+    }
+];
 function selectArena(arenaName){
+    console.log("Arena clicked:",arenaName);
+    currentArena=arenaName;
     document.querySelector("#quiz-title").textContent
      = 
     arenaName + "Arena";
@@ -68,6 +116,24 @@ function selectArena(arenaName){
         }
     };
     const challenge=challenges[arenaName];
+    if(arenaName==="Mystery Puzzles"){
+        mysteryMissionLevel=0;
+        mysteryMissionCompleted=false;
+    }
+    if (arenaName === "Boss Battle") {
+    bossBattleLevel = 0;
+    bossBattleCompleted = false;
+
+    document.querySelector("#boss-health-container").style.display = "block";
+    document.querySelector("#boss-health").textContent = 100;
+    document.querySelector("#boss-health-fill").style.width = "100%";
+    document.querySelector("#boss-health-fill").style.background =
+    "#22c55e";
+}
+else {
+    document.querySelector("#boss-health-container").style.display = "none";
+}
+console.log("Boss questions:",bossBattleQuestions);
     console.log("Selected challenge:",challenge);
     if(!challenge){
         console.log("Challenge not found:",arenaName);
@@ -82,7 +148,41 @@ function selectArena(arenaName){
     challenge.options.map(option=>
         `<button onclick="checkAnswer('${option}',this)">${option}</button>`
     ).join("");
-    document.querySelector(".score-info").scrollIntoView({
+    if (arenaName === "Mystery Puzzles") {
+    correctAnswer = mysteryMissionQuestions[0].answer;
+
+    document.querySelector("#question-text").textContent =
+        mysteryMissionQuestions[0].question;
+
+    document.querySelector("#answer-options").innerHTML =
+        mysteryMissionQuestions[0].options.map(option =>
+            `<button onclick="checkAnswer('${option}', this)">${option}</button>`
+        ).join("");
+    }
+    if (arenaName === "Boss Battle") {
+    correctAnswer = bossBattleQuestions[0].answer;
+
+    document.querySelector("#question-text").textContent =
+        bossBattleQuestions[0].question;
+
+    document.querySelector("#answer-options").innerHTML =
+        bossBattleQuestions[0].options.map(option =>
+            `<button onclick="checkAnswer('${option}', this)">${option}</button>`
+        ).join("");
+}
+    const timeLimits = {
+    "Subject Challenge": 20,
+    "Mystery Puzzles": 30,
+    "Coding Challenge": 60,
+    "Real-Life Problem Solving": 45,
+    "Team Competitions": 60,
+    "Boss Battle": 30,
+    "Brain Power-Ups": 20,
+    "Adaptive Challenge": 30
+};
+
+startChallengeTimer(timeLimits[arenaName] || 30);
+     document.querySelector(".score-info").scrollIntoView({
         behavior:"smooth",
         block:"start"
     });
@@ -91,43 +191,249 @@ function checkAnswer(answer,button){
     if(answered){
         return;
     }
+
     answered=true;
+    clearInterval(timerInterval);
+
     if(answer===correctAnswer){
         button.classList.add("correct-answer");
-        score=score+10;
+
+        let speedBonus = 0;
+
+if(timeLeft >= totalTime - 5){
+    speedBonus = 20;
+}
+else if(timeLeft >= totalTime - 10){
+    speedBonus = 15;
+}
+else if(timeLeft >= totalTime - 15){
+    speedBonus = 10;
+}
+
+
         totalCorrect++;
         currentStreak++;
+        if(currentStreak >= 10){
+    document.querySelector("#combo-badge").style.display = "block";
+    localStorage.setItem("comboBadgeUnlocked", "true");
+}
+if(currentStreak >= 25){
+    document.querySelector("#combo-badge-25").style.display = "block";
+    localStorage.setItem("comboBadge25Unlocked", "true");
+}
+if(currentStreak >= 50){
+    document.querySelector("#combo-badge-50").style.display = "block";
+    localStorage.setItem("comboBadge50Unlocked", "true");
+}
+if(currentStreak >= 100){
+    document.querySelector("#combo-badge-100").style.display = "block";
+    localStorage.setItem("comboBadge100Unlocked", "true");
+}
+if(currentStreak >= 200){
+    document.querySelector("#combo-badge-200").style.display = "block";
+    localStorage.setItem("comboBadge200Unlocked", "true");
+}
+        if(currentStreak >= 10){
+    document.querySelector("#combo-streak-message").textContent =
+        "Amazing! 10x Combo!";
+}
+else if(currentStreak >= 5){
+    document.querySelector("#combo-streak-message").textContent =
+        "Great! 5x Combo!";
+}
+else if(currentStreak >= 3){
+    document.querySelector("#combo-streak-message").textContent =
+        "Awesome! 3x Combo!";
+}
+else{
+    document.querySelector("#combo-streak-message").textContent =
+        "Keep going!";
+}if(
+    currentStreak === 3 ||
+    currentStreak === 5 ||
+    currentStreak === 10
+){
+    document.querySelectorAll(".streak-card")[1]
+        .classList.add("combo-glow");
+}
+        let comboBonus = 0;
+
+if(currentStreak === 3){
+    comboBonus = 10; 
+}
+else if(currentStreak === 5){
+    comboBonus = 20;
+}
+else if(currentStreak === 10){
+    comboBonus = 50;
+}
+
+score = score + 10 + speedBonus + comboBonus;
+
         localStorage.setItem("brainbattleStreak",currentStreak);
+
         if(currentStreak>bestStreak){
             bestStreak=currentStreak;
-            
         }
+
         localStorage.setItem("totalCorrect",totalCorrect);
         localStorage.setItem("bestStreak",bestStreak);
-        document.querySelector("#total-correct").textContent=
-        totalCorrect;
-        document.querySelector("#current-streak").textContent=
-        currentStreak;
-        document.querySelector("#best-streak").textContent=
-        bestStreak;
+
+        document.querySelector("#total-correct").textContent=totalCorrect;
+        document.querySelector("#current-streak").textContent=currentStreak;
+        document.querySelector("#best-streak").textContent=bestStreak;
+
         localStorage.setItem("brainbattleScore",score);
-        document.querySelector("#score").textContent=
-        score;
-        document.querySelector("#leaderboard-points").textContent
-        =score;
-        updateAchievement();
-        document.querySelector("#nav-score").textContent =
-        score;
-        updateAchievement();
+
+        document.querySelector("#score").textContent=score;
+        document.querySelector("#leaderboard-points").textContent=score;
+        document.querySelector("#nav-score").textContent=score;
+
+        updateAchievement(score);
+
         document.querySelector("#quiz-feedback").innerHTML=
-        "&#10004;Correct!Excellent work!";}else{
-            button.classList.add("wrong-answer");
-            currentStreak=0;
-            document.querySelector("#current-streak").textContent=
-            currentStreak;
-            document.querySelector("#quiz-feedback").innerHTML=
-            "&#10006:Not quite!Your streak has reset,Keep trying!"
+    "&#10004; Correct! Excellent work! +" +
+
+    speedBonus + " Speed Bonus + " +
+
+    comboBonus + " Combo Bonus!";
+        // MYSTERY MISSION
+        if(currentArena==="Mystery Puzzles"){
+
+            if(mysteryMissionLevel<2){
+                mysteryMissionLevel++;
+
+                const nextMission=
+                    mysteryMissionQuestions[mysteryMissionLevel];
+
+                correctAnswer=nextMission.answer;
+                answered=false;
+
+                document.querySelector("#question-text").textContent=
+                    nextMission.question;
+
+                document.querySelector("#answer-options").innerHTML=
+                    nextMission.options.map(option =>
+                        `<button onclick="checkAnswer('${option}', this)">${option}</button>`
+                    ).join("");
+                    startChallengeTimer(30);
+
+                document.querySelector("#quiz-feedback").innerHTML=
+                    "&#127919; Level unlocked! Keep going!";
+
+            }else{
+
+                if(!mysteryMissionCompleted){
+                    score+=30;
+                    mysteryMissionCompleted=true;
+                }
+
+                localStorage.setItem("brainbattleScore",score);
+
+                document.querySelector("#score").textContent=score;
+                document.querySelector("#nav-score").textContent=score;
+                document.querySelector("#leaderboard-points").textContent=score;
+
+                updateAchievement(score);
+
+                document.querySelector("#quiz-feedback").innerHTML=
+                    "&#127942; Mystery Mission Complete! Excellent work!";
+            }
         }
+
+        // BOSS BATTLE
+        if(currentArena==="Boss Battle"){
+            const bossHealth = Math.max(
+    0,
+    Math.round(100 - ((bossBattleLevel + 1) * 100 / 3))
+);
+
+document.querySelector("#boss-health").textContent = bossHealth;
+
+document.querySelector("#boss-health-fill").style.width =
+    bossHealth + "%";
+    if(bossHealth > 67){
+    document.querySelector("#boss-health-fill").style.background =
+        "#22c55e";
+}
+else if(bossHealth > 33){
+    document.querySelector("#boss-health-fill").style.background =
+        "#F5C875";
+}
+else{
+    document.querySelector("#boss-health-fill").style.background =
+        "#ff3b5c";
+}
+
+            if(bossBattleLevel<2){
+                bossBattleLevel++;
+
+                const nextBossQuestion=
+                    bossBattleQuestions[bossBattleLevel];
+
+                correctAnswer=nextBossQuestion.answer;
+                answered=false;
+
+                document.querySelector("#question-text").textContent=
+                    nextBossQuestion.question;
+
+                document.querySelector("#answer-options").innerHTML=
+                    nextBossQuestion.options.map(option =>
+                        `<button onclick="checkAnswer('${option}', this)">${option}</button>`
+                    ).join("");
+                    startChallengeTimer(30);
+
+                document.querySelector("#quiz-feedback").innerHTML=
+                    "&#127919; Next Boss Level Unlocked!";
+            }
+            else if(!bossBattleCompleted){
+
+    bossBattleCompleted = true;
+
+    score += 50;
+
+    localStorage.setItem("brainbattleScore", score);
+
+    document.querySelector("#score").textContent = score;
+    document.querySelector("#nav-score").textContent = score;
+    document.querySelector("#leaderboard-points").textContent = score;
+
+    updateAchievement(score);
+
+    document.querySelector("#quiz-feedback").innerHTML =
+        "&#127942; Boss Battle defeated! 50 XP bonus earned!";
+     }
+ }
+if(comboBonus > 0){
+    document.querySelector("#quiz-feedback").innerHTML +=
+        "<br>&#127942; Combo Bonus: +" + comboBonus + " XP!";
+}
+    }else{
+
+        button.classList.add("wrong-answer");
+        document.querySelectorAll("#answer-options button").forEach(button => {
+    button.disabled = true;
+});
+
+        currentStreak=0;
+        document.querySelectorAll(".streak-card")[1]
+    .classList.remove("combo-glow");
+        document.querySelector("#combo-streak-message").textContent =
+    "Keep going!";
+
+        document.querySelector("#current-streak").textContent=currentStreak;
+
+        if(currentArena==="Boss Battle"){
+    document.querySelector("#quiz-feedback").innerHTML=
+    "&#128128; Boss Battle Failed! Try again and defeat the boss!";
+
+document.querySelector("#quiz-feedback").innerHTML +=
+    `<br><button onclick="restartBossBattle()">&#128260; Retry Boss Battle</button>`;
+}else{
+    document.querySelector("#quiz-feedback").innerHTML=
+        "&#10006; Not quite! Your streak has reset. Keep trying!";
+}
+    }
 }
 
 function saveNickname(){
@@ -190,5 +496,89 @@ function updateLeaderboard() {
         leaderboard.appendChild(player);
     });
 }
+function restartBossBattle(){
+
+    bossBattleLevel = 0;
+    bossBattleCompleted = false;
+
+    selectArena("Boss Battle");
+
+}
+function startChallengeTimer(seconds){
+
+    clearInterval(timerInterval);
+
+    totalTime = seconds;
+    timeLeft = seconds;
+
+    answered = false;
+
+    document.querySelector("#timer-container").style.display = "block";
+    document.querySelector("#timer").textContent = timeLeft;
+    document.querySelector("#timer-fill").style.width = "100%";
+    document.querySelector("#timer-fill").style.background = "#22c55e";
+
+    timerInterval = setInterval(function(){
+
+        timeLeft--;
+        let currentBonus = 0;
+
+if(timeLeft >= totalTime - 5){
+    currentBonus = 20;
+}
+else if(timeLeft >= totalTime - 10){
+    currentBonus = 15;
+}
+else if(timeLeft >= totalTime - 15){
+    currentBonus = 10;
+}
+
+document.querySelector("#speed-bonus-indicator").innerHTML=
+    "&#9889; Current Speed Bonus: +" + currentBonus + " XP";
+
+        document.querySelector("#timer").textContent = timeLeft;
+
+        document.querySelector("#timer-fill").style.width =
+            (timeLeft / totalTime * 100) + "%";
+
+        if(timeLeft <= 5){
+            document.querySelector("#timer-fill").style.background = "#ff3b5c";
+        }
+
+        if(timeLeft <= 0){
+            clearInterval(timerInterval);
+            answered = true;
+
+            document.querySelector("#quiz-feedback").innerHTML =
+                "&#9200; Time's up! Try again!";
+
+            document.querySelectorAll("#answer-options button").forEach(button => {
+                button.disabled = true;
+            });
+            document.querySelector("#quiz-feedback").innerHTML +=
+    `<br><button onclick="retryQuestion()">&#128260; Retry</button>`;
+        }
+
+    }, 1000);
+}
+function retryQuestion(){
+    selectArena(currentArena);
+}
 
 updateLeaderboard();
+if(localStorage.getItem("comboBadgeUnlocked") === "true"){
+    document.querySelector("#combo-badge").style.display = "block";
+}
+if(localStorage.getItem("comboBadge25Unlocked") === "true"){
+    document.querySelector("#combo-badge-25").style.display = "block";
+}
+if(localStorage.getItem("comboBadge50Unlocked") === "true"){
+
+    document.querySelector("#combo-badge-50").style.display = "block";
+}
+if(localStorage.getItem("comboBadge100Unlocked") === "true"){
+    document.querySelector("#combo-badge-100").style.display = "block";
+}
+if(localStorage.getItem("comboBadge200Unlocked") === "true"){
+    document.querySelector("#combo-badge-200").style.display = "block";
+}
