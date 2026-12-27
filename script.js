@@ -10,6 +10,9 @@ Number(localStorage.getItem("bestStreak"))||0;
 let completedChallenges = Number(
     localStorage.getItem("completedChallenges")
 ) || 0;
+let completedChallengeTypes = JSON.parse(
+    localStorage.getItem("completedChallengeTypes")
+) || [];
 console.log("BrainBattle JavaScript is working!");
 document.querySelector("#score").textContent =
 score;
@@ -326,6 +329,7 @@ score = score + 10 + speedBonus + comboBonus;
                 if(!mysteryMissionCompleted){
                     score+=30;
                     mysteryMissionCompleted=true;
+                    completeChallenge();
                 }
 
                 localStorage.setItem("brainbattleScore",score);
@@ -389,6 +393,7 @@ else{
             else if(!bossBattleCompleted){
 
     bossBattleCompleted = true;
+    completeChallenge();
 
     score += 50;
 
@@ -404,6 +409,12 @@ else{
         "&#127942; Boss Battle defeated! 50 XP bonus earned!";
      }
  }
+ if(
+    currentArena !== "Mystery Puzzles" &&
+    currentArena !== "Boss Battle"
+){
+    completeChallenge();
+}
 if(comboBonus > 0){
     document.querySelector("#quiz-feedback").innerHTML +=
         "<br>&#127942; Combo Bonus: +" + comboBonus + " XP!";
@@ -582,3 +593,67 @@ if(localStorage.getItem("comboBadge100Unlocked") === "true"){
 if(localStorage.getItem("comboBadge200Unlocked") === "true"){
     document.querySelector("#combo-badge-200").style.display = "block";
 }
+function completeChallenge(){
+
+    completedChallenges++;
+
+    if(!completedChallengeTypes.includes(currentArena)){
+        completedChallengeTypes.push(currentArena);
+    }
+
+    localStorage.setItem(
+        "completedChallenges",
+        completedChallenges
+    );
+
+    localStorage.setItem(
+        "completedChallengeTypes",
+        JSON.stringify(completedChallengeTypes)
+    );
+
+    updateChallengeAchievements();
+}
+function updateChallengeAchievements(){
+
+    if(completedChallenges >= 5){
+        document.querySelector("#achievement-5 span").innerHTML =
+            "&#10004; Unlocked";
+    }
+
+    if(completedChallenges >= 10){
+        document.querySelector("#achievement-10 span").innerHTML =
+            "&#10004; Unlocked";
+    }
+
+    if(completedChallenges >= 25){
+        document.querySelector("#achievement-25 span").innerHTML =
+            "&#10004; Unlocked";
+    }
+
+    if(completedChallengeTypes.length >= 8){
+        document.querySelector("#achievement-all span").innerHTML =
+            "&#10004; Unlocked";
+    }
+}
+
+function completeChallenge(){
+
+    completedChallenges++;
+
+    if(!completedChallengeTypes.includes(currentArena)){
+        completedChallengeTypes.push(currentArena);
+    }
+
+    localStorage.setItem(
+        "completedChallenges",
+        completedChallenges
+    );
+
+    localStorage.setItem(
+        "completedChallengeTypes",
+        JSON.stringify(completedChallengeTypes)
+    );
+
+    updateChallengeAchievements();
+}
+updateChallengeAchievements();
