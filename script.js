@@ -15,6 +15,7 @@ let completedChallengeTypes = JSON.parse(
 ) || [];
 let currentQuestionIndex = 0;
 let currentChallengeQuestions = [];
+let selectedDifficulty = "Easy";
 console.log("BrainBattle JavaScript is working!");
 document.querySelector("#score").textContent =
 score;
@@ -238,6 +239,19 @@ const challengeQuestionBank = {
 ]
 
 };
+function selectDifficulty(level, button){
+
+    selectedDifficulty = level;
+
+    document.querySelector("#selected-difficulty").textContent =
+        "Difficulty: " + level;
+
+    document.querySelectorAll(".difficulty-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
 function selectArena(arenaName){
     console.log("Arena clicked:",arenaName);
     currentArena=arenaName;
