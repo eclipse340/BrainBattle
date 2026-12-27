@@ -107,7 +107,7 @@ body p{
     color:#A78BFA;
     font-size:24px;
 }
-.navbar{
+.navbar ul{
     display:flex;
     list-style:none;
     gap:25px;
@@ -816,4 +816,127 @@ box-shadow:0 0 18px rgba(155,77,255,0.15);
 .achievement-card:hover {
     transform: translateY(-7px);
     box-shadow: 0 0 22px rgba(155, 77, 255, 0.4);
+}
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+@media (max-width: 600px) {
+
+    .navbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "logo score"
+            "links links";
+        align-items: center;
+        padding: 10px 12px;
+        gap: 12px;
+        border-radius: 10px;
+    }
+
+    .logo {
+        grid-area: logo;
+        font-size: 19px;
+    }
+
+    .nav-score {
+        grid-area: score;
+        justify-self: end;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .navbar ul {
+        grid-area: links;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .navbar ul li {
+        text-align: center;
+    }
+
+    .navbar a {
+        display: block;
+        font-size: 12px;
+        padding: 7px 3px;
+    }
+
+}
+@media (max-width: 600px) {
+
+    .leaderboard-card {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+}
+@media (max-width: 600px) {
+
+    .arena-grid {
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .arena-card {
+        width: auto;
+        box-sizing: border-box;
+    }
+
+}
+@media (max-width: 600px) {
+
+    #quiz-area {
+        padding: 15px 8px;
+    }
+
+    .quiz-card {
+        padding: 18px 12px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .quiz-card h3 {
+        font-size: 20px;
+    }
+
+    #answer-options button {
+        width: 100%;
+        margin: 6px 0;
+        box-sizing: border-box;
+    }
+
+}
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 6px 10px;
+        gap: 6px;
+    }
+
+    .navbar ul {
+        gap: 4px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+        padding: 5px 2px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .nav-score {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
 }
