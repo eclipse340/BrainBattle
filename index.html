@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport"
-    content="width=device-width. initial-scale=1.0">
+    content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="style.css">
         <title>BrainBattle | Challenge Your Brain</title>
     </head>
@@ -158,15 +158,15 @@
             <div class="difficulty-section">
     <h3>Select Difficulty</h3>
 
-    <button onclick="selectDifficulty('Easy')" class="difficulty-btn">
+    <button onclick="selectDifficulty('Easy', this)" class="difficulty-btn active">
         Easy
     </button>
 
-    <button onclick="selectDifficulty('Medium')" class="difficulty-btn">
+    <button onclick="selectDifficulty('Medium', this)" class="difficulty-btn">
         Medium
     </button>
 
-    <button onclick="selectDifficulty('Hard')" class="difficulty-btn">
+    <button onclick="selectDifficulty('Hard', this)" class="difficulty-btn">
         Hard
     </button>
 

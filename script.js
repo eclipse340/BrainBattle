@@ -237,7 +237,13 @@ const challengeQuestionBank = {
         answer: "Personal Growth"
     }
 ]
-
+};
+const academicArenaQuestionSets = {
+"Class 10": "Subject Challenge",
+"Plus One": "Subject Challenge",
+"Plus Two": "Subject Challenge",
+"College Arena": "Subject Challenge",
+"Open Arena": "Subject Challenge"
 };
 function selectDifficulty(level, button){
 
@@ -255,9 +261,9 @@ function selectDifficulty(level, button){
 function selectArena(arenaName){
     console.log("Arena clicked:",arenaName);
     currentArena=arenaName;
-    document.querySelector("#quiz-title").textContent
-     = 
-    arenaName + "Arena";
+    const questionSetName =
+        academicArenaQuestionSets[arenaName] || arenaName;
+    document.querySelector("#quiz-title").textContent = arenaName;
     const challenges ={
         "Subject Challenge":{
             question:"Which planet is known as the Red Planet?",
@@ -300,7 +306,7 @@ function selectArena(arenaName){
             answer:"Improve"
         }
     };
-    const challenge=challenges[arenaName];
+    const challenge=challenges[questionSetName];
     if(arenaName==="Mystery Puzzles"){
         mysteryMissionLevel=0;
         mysteryMissionCompleted=false;
@@ -355,8 +361,8 @@ console.log("Boss questions:",bossBattleQuestions);
             `<button onclick="checkAnswer('${option}', this)">${option}</button>`
         ).join("");
 }
-if(challengeQuestionBank[arenaName]){
-    currentChallengeQuestions = challengeQuestionBank[arenaName];
+if(challengeQuestionBank[questionSetName]){
+    currentChallengeQuestions = challengeQuestionBank[questionSetName];
     currentQuestionIndex = 0;
 
     correctAnswer = currentChallengeQuestions[0].answer;
@@ -380,7 +386,7 @@ if(challengeQuestionBank[arenaName]){
     "Adaptive Challenge": 30
 };
 
-startChallengeTimer(timeLimits[arenaName] || 30);
+startChallengeTimer(timeLimits[questionSetName] || 30);
      document.querySelector(".score-info").scrollIntoView({
         behavior:"smooth",
         block:"start"
@@ -487,6 +493,7 @@ score = score + 10 + speedBonus + comboBonus;
         document.querySelector("#score").textContent=score;
         document.querySelector("#leaderboard-points").textContent=score;
         document.querySelector("#nav-score").textContent=score;
+        updateLeaderboard();
 
         updateAchievement(score);
 
@@ -533,6 +540,7 @@ score = score + 10 + speedBonus + comboBonus;
                 document.querySelector("#score").textContent=score;
                 document.querySelector("#nav-score").textContent=score;
                 document.querySelector("#leaderboard-points").textContent=score;
+                updateLeaderboard();
 
                 updateAchievement(score);
 
@@ -598,6 +606,7 @@ else{
     document.querySelector("#score").textContent = score;
     document.querySelector("#nav-score").textContent = score;
     document.querySelector("#leaderboard-points").textContent = score;
+    updateLeaderboard();
 
     updateAchievement(score);
 
@@ -636,7 +645,9 @@ else{
             "Adaptive Challenge": 30
         };
 
-        startChallengeTimer(timeLimits[currentArena] || 30);
+        startChallengeTimer(
+            timeLimits[academicArenaQuestionSets[currentArena] || currentArena] || 30
+        );
 
         document.querySelector("#quiz-feedback").innerHTML =
             "&#127919; Next Question Unlocked!";
@@ -645,7 +656,7 @@ else{
     completeChallenge();
 
     document.querySelector("#quiz-feedback").innerHTML =
-        "&#127942; Subject Challenge Completed! Excellent work!";
+        `&#127942; ${currentArena} Completed! Excellent work!`;
 }
 }
 if(comboBonus > 0){
@@ -660,6 +671,7 @@ if(comboBonus > 0){
 });
 
         currentStreak=0;
+        localStorage.setItem("brainbattleStreak",currentStreak);
         document.querySelectorAll(".streak-card")[1]
     .classList.remove("combo-glow");
         document.querySelector("#combo-streak-message").textContent =
@@ -830,8 +842,11 @@ function completeChallenge(){
 
     completedChallenges++;
 
-    if(!completedChallengeTypes.includes(currentArena)){
-        completedChallengeTypes.push(currentArena);
+    const challengeType =
+        academicArenaQuestionSets[currentArena] || currentArena;
+
+    if(!completedChallengeTypes.includes(challengeType)){
+        completedChallengeTypes.push(challengeType);
     }
 
     localStorage.setItem(
@@ -917,8 +932,11 @@ function completeChallenge(){
 
     completedChallenges++;
 
-    if(!completedChallengeTypes.includes(currentArena)){
-        completedChallengeTypes.push(currentArena);
+    const challengeType =
+        academicArenaQuestionSets[currentArena] || currentArena;
+
+    if(!completedChallengeTypes.includes(challengeType)){
+        completedChallengeTypes.push(challengeType);
     }
 
     localStorage.setItem(
