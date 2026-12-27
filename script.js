@@ -13,6 +13,8 @@ let completedChallenges = Number(
 let completedChallengeTypes = JSON.parse(
     localStorage.getItem("completedChallengeTypes")
 ) || [];
+let currentQuestionIndex = 0;
+let currentChallengeQuestions = [];
 console.log("BrainBattle JavaScript is working!");
 document.querySelector("#score").textContent =
 score;
@@ -70,6 +72,172 @@ const bossBattleQuestions = [
         answer: "45"
     }
 ];
+const challengeQuestionBank = {
+
+    "Subject Challenge": [
+        {
+            question: "Which planet is known as the Red Planet?",
+            options: ["Earth", "Mars", "Venus", "Jupiter"],
+            answer: "Mars"
+        },
+        {
+            question: "What is the largest ocean?",
+            options: ["Atlantic", "Indian", "Pacific", "Arctic"],
+            answer: "Pacific"
+        },
+        {
+            question: "What is the chemical symbol for Gold?",
+            options: ["Ag", "Au", "Fe", "Go"],
+            answer: "Au"
+        },
+        {
+            question: "What is 15 multiplied by 4?",
+            options: ["45", "50", "60", "65"],
+            answer: "60"
+        },
+        {
+            question: "Which gas do plants absorb?",
+            options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
+            answer: "Carbon dioxide"
+        }
+    ],
+    "Coding Challenge": [
+    {
+        question: "Which language creates website structure?",
+        options: ["HTML", "CSS", "Python", "Java"],
+        answer: "HTML"
+    },
+    {
+        question: "Which language is used to style web pages?",
+        options: ["HTML", "CSS", "C", "SQL"],
+        answer: "CSS"
+    },
+    {
+        question: "Which symbol ends most statements in C?",
+        options: [".", ";", ":", ","],
+        answer: ";"
+    },
+    {
+        question: "Which data type stores whole numbers in C?",
+        options: ["float", "char", "int", "double"],
+        answer: "int"
+    },
+    {
+    question: "Which HTML tag creates a hyperlink?",
+    options: ["link tag", "a tag", "p tag", "h1 tag"],
+    answer: "a tag"
+    }
+],
+"Real-Life Problem Solving": [
+    {
+        question: "What should you do first during a fire emergency?",
+        options: ["Hide", "Raise Alarm", "Take Photos", "Ignore It"],
+        answer: "Raise Alarm"
+    },
+    {
+        question: "What should you do if you find a lost wallet?",
+        options: ["Keep It", "Throw It", "Report It", "Ignore It"],
+        answer: "Report It"
+    },
+    {
+        question: "What is the best way to save water?",
+        options: ["Leave Taps Open", "Fix Leaks", "Waste Water", "Ignore Leaks"],
+        answer: "Fix Leaks"
+    },
+    {
+        question: "What should you do before crossing a road?",
+        options: ["Run Quickly", "Look Both Ways", "Use Phone", "Close Eyes"],
+        answer: "Look Both Ways"
+    },
+    {
+        question: "What is the best response to cyberbullying?",
+        options: ["Fight Back", "Share Password", "Report and Block", "Ignore Safety"],
+        answer: "Report and Block"
+    }
+],
+"Team Competitions": [
+    {
+        question: "What is important for successful teamwork?",
+        options: ["Communication", "Silence", "Arguments", "Competition"],
+        answer: "Communication"
+    },
+    {
+        question: "What should team members do when someone shares an idea?",
+        options: ["Ignore", "Listen", "Laugh", "Interrupt"],
+        answer: "Listen"
+    },
+    {
+        question: "What helps a team achieve its goals?",
+        options: ["Cooperation", "Fighting", "Blaming", "Avoiding Work"],
+        answer: "Cooperation"
+    },
+    {
+        question: "What should happen when a team faces a problem?",
+        options: ["Give Up", "Blame Others", "Work Together", "Ignore It"],
+        answer: "Work Together"
+    },
+    {
+        question: "Which quality makes a good team leader?",
+        options: ["Selfishness", "Leadership", "Anger", "Carelessness"],
+        answer: "Leadership"
+    }
+],
+"Brain Power-Ups": [
+    {
+        question: "Which skill helps solve problems?",
+        options: ["Critical Thinking", "Guessing", "Ignoring", "Memorising"],
+        answer: "Critical Thinking"
+    },
+    {
+        question: "What helps improve memory?",
+        options: ["Regular Practice", "Avoiding Study", "Distraction", "Sleeping Less"],
+        answer: "Regular Practice"
+    },
+    {
+        question: "Which activity improves logical thinking?",
+        options: ["Puzzle Solving", "Random Guessing", "Ignoring Problems", "Copying"],
+        answer: "Puzzle Solving"
+    },
+    {
+        question: "What is the best way to learn from mistakes?",
+        options: ["Repeat Them", "Ignore Them", "Understand Them", "Give Up"],
+        answer: "Understand Them"
+    },
+    {
+        question: "Which skill helps generate new ideas?",
+        options: ["Creativity", "Carelessness", "Laziness", "Fear"],
+        answer: "Creativity"
+    }
+],
+"Adaptive Challenge": [
+    {
+        question: "What does learning from mistakes help you do?",
+        options: ["Give Up", "Improve", "Forget", "Avoid Learning"],
+        answer: "Improve"
+    },
+    {
+        question: "If a problem is difficult, what should you do?",
+        options: ["Quit", "Try Another Method", "Ignore It", "Panic"],
+        answer: "Try Another Method"
+    },
+    {
+        question: "What helps you understand a difficult topic?",
+        options: ["Practice", "Avoidance", "Guessing", "Distraction"],
+        answer: "Practice"
+    },
+    {
+        question: "What should happen when a challenge becomes harder?",
+        options: ["Stop Learning", "Adapt Your Strategy", "Give Up", "Ignore Feedback"],
+        answer: "Adapt Your Strategy"
+    },
+    {
+        question: "What is the main benefit of continuous learning?",
+        options: ["Personal Growth", "Less Knowledge", "Avoiding Change", "No Improvement"],
+        answer: "Personal Growth"
+    }
+]
+
+};
 function selectArena(arenaName){
     console.log("Arena clicked:",arenaName);
     currentArena=arenaName;
@@ -170,6 +338,20 @@ console.log("Boss questions:",bossBattleQuestions);
 
     document.querySelector("#answer-options").innerHTML =
         bossBattleQuestions[0].options.map(option =>
+            `<button onclick="checkAnswer('${option}', this)">${option}</button>`
+        ).join("");
+}
+if(challengeQuestionBank[arenaName]){
+    currentChallengeQuestions = challengeQuestionBank[arenaName];
+    currentQuestionIndex = 0;
+
+    correctAnswer = currentChallengeQuestions[0].answer;
+
+    document.querySelector("#question-text").textContent =
+        currentChallengeQuestions[0].question;
+
+    document.querySelector("#answer-options").innerHTML =
+        currentChallengeQuestions[0].options.map(option =>
             `<button onclick="checkAnswer('${option}', this)">${option}</button>`
         ).join("");
 }
@@ -413,7 +595,44 @@ else{
     currentArena !== "Mystery Puzzles" &&
     currentArena !== "Boss Battle"
 ){
+    if(currentQuestionIndex < currentChallengeQuestions.length - 1){
+
+        currentQuestionIndex++;
+
+        const nextQuestion =
+            currentChallengeQuestions[currentQuestionIndex];
+
+        correctAnswer = nextQuestion.answer;
+        answered = false;
+
+        document.querySelector("#question-text").textContent =
+            nextQuestion.question;
+
+        document.querySelector("#answer-options").innerHTML =
+            nextQuestion.options.map(option =>
+                `<button onclick="checkAnswer('${option}', this)">${option}</button>`
+            ).join("");
+
+        const timeLimits = {
+            "Subject Challenge": 20,
+            "Coding Challenge": 60,
+            "Real-Life Problem Solving": 45,
+            "Team Competitions": 60,
+            "Brain Power-Ups": 20,
+            "Adaptive Challenge": 30
+        };
+
+        startChallengeTimer(timeLimits[currentArena] || 30);
+
+        document.querySelector("#quiz-feedback").innerHTML =
+            "&#127919; Next Question Unlocked!";
+
+   }else {
     completeChallenge();
+
+    document.querySelector("#quiz-feedback").innerHTML =
+        "&#127942; Subject Challenge Completed! Excellent work!";
+}
 }
 if(comboBonus > 0){
     document.querySelector("#quiz-feedback").innerHTML +=
@@ -615,25 +834,69 @@ function completeChallenge(){
 }
 function updateChallengeAchievements(){
 
+    // Rising Star
+    let progress5 = Math.min(completedChallenges / 5 * 100, 100);
+
+    document.querySelector("#progress-5").style.width =
+        progress5 + "%";
+
+    document.querySelector("#count-5").textContent =
+        Math.min(completedChallenges, 5) + " / 5";
+
     if(completedChallenges >= 5){
-        document.querySelector("#achievement-5 span").innerHTML =
+        document.querySelector("#status-5").innerHTML =
             "&#10004; Unlocked";
+    }else{
+        document.querySelector("#status-5").textContent = "Locked";
     }
 
-    if(completedChallenges >= 10){
-        document.querySelector("#achievement-10 span").innerHTML =
-            "&#10004; Unlocked";
-    }
+   // Challenge Expert
+let progress10 = Math.min(completedChallenges / 10 * 100, 100);
 
-    if(completedChallenges >= 25){
-        document.querySelector("#achievement-25 span").innerHTML =
-            "&#10004; Unlocked";
-    }
+document.querySelector("#progress-10").style.width =
+    progress10 + "%";
 
-    if(completedChallengeTypes.length >= 8){
-        document.querySelector("#achievement-all span").innerHTML =
-            "&#10004; Unlocked";
-    }
+document.querySelector("#count-10").textContent =
+    Math.min(completedChallenges, 10) + " / 10";
+
+if(completedChallenges >= 10){
+    document.querySelector("#status-10").innerHTML =
+        "&#10004; Unlocked";
+}else{
+    document.querySelector("#status-10").textContent = "Locked";
+}
+
+   // Challenge Master
+let progress25 = Math.min(completedChallenges / 25 * 100, 100);
+
+document.querySelector("#progress-25").style.width =
+    progress25 + "%";
+
+document.querySelector("#count-25").textContent =
+    Math.min(completedChallenges, 25) + " / 25";
+
+if(completedChallenges >= 25){
+    document.querySelector("#status-25").innerHTML =
+        "&#10004; Unlocked";
+}else{
+    document.querySelector("#status-25").textContent = "Locked";
+}
+
+   // Ultimate Champion
+let progressAll = Math.min(completedChallengeTypes.length / 8 * 100, 100);
+
+document.querySelector("#progress-all").style.width =
+    progressAll + "%";
+
+document.querySelector("#count-all").textContent =
+    Math.min(completedChallengeTypes.length, 8) + " / 8";
+
+if(completedChallengeTypes.length >= 8){
+    document.querySelector("#status-all").innerHTML =
+        "&#10004; Unlocked";
+}else{
+    document.querySelector("#status-all").textContent = "Locked";
+}
 }
 
 function completeChallenge(){
